@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information including gamification stats.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Display name of the user" },
+        "email": { "type": "string", "format": "email", "description": "User's email" },
+        "avatarUrl": { "type": "string", "description": "URL to the user's avatar image" },
+        "borderId": { "type": "string", "description": "ID of the selected profile border" },
+        "level": { "type": "integer", "description": "Current level" },
+        "exp": { "type": "integer", "description": "Current experience points" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation time" }
+      },
+      "required": ["username", "email", "level", "exp"]
+    },
+    "Challenge": {
+      "title": "Challenge Log",
+      "description": "Records of completed physical challenges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to the user" },
+        "type": { "type": "string", "enum": ["push_up", "stretch", "drink_water"], "description": "Type of challenge" },
+        "completedAt": { "type": "string", "format": "date-time", "description": "Time of completion" },
+        "expEarned": { "type": "integer", "description": "EXP gained from this challenge" }
+      },
+      "required": ["userId", "type", "completedAt", "expEarned"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "Global log of challenges"
+    }
+  }
+}
